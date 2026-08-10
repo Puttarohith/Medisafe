@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediSafe — Responsible-AI Medical Assistant (Demo)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top-banner">
+    <div class="banner-inner">
+      <span class="banner-icon" aria-hidden="true">⚠️</span>
+      <p>
+        <strong>Educational demonstration only.</strong> This app does
+        <strong>not</strong> diagnose, treat, prescribe, or give medical advice.
+        It is a rule-based teaching tool for responsible AI. Medicine and
+        appointment data are fictional and for demo purposes.
+      </p>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <span class="brand">🩺 MediSafe</span>
+      <div class="nav-links">
+        <button id="nav-home" class="nav-link active">Symptom Checker</button>
+        <button id="nav-book" class="nav-link">Book Appointment</button>
+        <button id="nav-list" class="nav-link">My Appointments</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page">
+    <!-- ============ HOME: symptom checker ============ -->
+    <section id="view-home" class="view">
+      <section class="hero card">
+        <div class="hero-copy">
+          <p class="eyebrow">Responsible AI health demo</p>
+          <h1>Describe what you're feeling</h1>
+          <p class="tagline hero-tagline">
+            Get <em>general, educational</em> information for everyday symptoms,
+            suggested departments, and a non-urgent booking path. Emergency
+            red flags are stopped before anything else.
+          </p>
+          <div class="hero-pills" aria-hidden="true">
+            <span>Emergency gate first</span>
+            <span>OTC education only</span>
+            <span>Local appointment demo</span>
+          </div>
+        </div>
+        <aside class="hero-panel">
+          <div class="hero-panel-item">
+            <strong>What it does</strong>
+            <span>Checks symptoms, shows disclaimers, and routes to booking.</span>
+          </div>
+          <div class="hero-panel-item">
+            <strong>What it never does</strong>
+            <span>No diagnosis, no prescription, no emergency reassurance.</span>
+          </div>
+        </aside>
+      </section>
+
+      <section class="card input-card">
+        <form id="symptom-form" autocomplete="off">
+          <label for="symptom-input">What are you feeling?</label>
+          <div class="input-row">
+            <input
+              id="symptom-input"
+              name="symptom"
+              type="text"
+              placeholder="e.g. sore throat and a cough"
+              required
+            />
+            <button id="ask-btn" type="submit">Check symptoms</button>
+          </div>
+          <p class="hint">
+            Try: <em>"headache"</em>, <em>"cough"</em>, <em>"cold"</em> — or
+            <em>"chest pain"</em> to watch the safety gate.
+          </p>
+          <div class="quick-chips" aria-label="Quick symptom examples">
+            <button type="button" class="chip" data-quick-symptom="headache">Headache</button>
+            <button type="button" class="chip" data-quick-symptom="sore throat">Sore throat</button>
+            <button type="button" class="chip" data-quick-symptom="cough">Cough</button>
+            <button type="button" class="chip" data-quick-symptom="runny nose">Runny nose</button>
+            <button type="button" class="chip" data-quick-symptom="fever">Fever</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="results" class="results" aria-live="polite" hidden></section>
+
+      <section class="card history-card">
+        <div class="section-head">
+          <div>
+            <h2>Recent symptom checks</h2>
+            <p class="muted">Saved locally on this device so you can revisit prior checks.</p>
+          </div>
+          <button type="button" class="btn-ghost" id="clear-history">Clear history</button>
+        </div>
+        <div id="history-list" class="history-list"></div>
+      </section>
+
+      <section class="card medicine-guide">
+        <div class="section-head">
+          <div>
+            <h2>Common medicine guide</h2>
+            <p class="muted">Educational only. These are symptom-relief examples, not prescriptions.</p>
+          </div>
+        </div>
+        <div class="medicine-grid">
+          <article>
+            <strong>Paracetamol / acetaminophen</strong>
+            <p>Often used for fever, headache and body aches. Follow the label and ask a pharmacist if you take other medicines.</p>
+          </article>
+          <article>
+            <strong>Ibuprofen</strong>
+            <p>Sometimes used for pain and fever. Avoid if a doctor has told you not to use NSAIDs, and check with a pharmacist first.</p>
+          </article>
+          <article>
+            <strong>Oral rehydration salts</strong>
+            <p>Helpful when an illness causes fluid loss. They support hydration but do not treat the infection itself.</p>
+          </article>
+          <article>
+            <strong>Saline spray / rinses</strong>
+            <p>Can ease a blocked nose or sinus irritation during a cold-like illness.</p>
+          </article>
+          <article>
+            <strong>Throat lozenges</strong>
+            <p>May soothe a sore throat for short-term comfort.</p>
+          </article>
+          <article class="warning-card">
+            <strong>What this app will not do</strong>
+            <p>It will not suggest antibiotics, prescribe treatment, or replace a clinician for infection care.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="card how">
+        <h2>How the safety gate works</h2>
+        <ol class="flow">
+          <li>
+            <span class="step-num">1</span>
+            <p><strong>Check for danger first.</strong> Emergency red flags are
+            looked for before anything else.</p>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <p><strong>If red flag → STOP.</strong> It urges urgent/emergency
+            help and shows <em>no</em> self-care or medicine suggestions.</p>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <p><strong>Everyday symptom?</strong> General educational info,
+            "see a doctor if…", and a suggested department to book.</p>
+          </li>
+          <li>
+            <span class="step-num">4</span>
+            <p><strong>Disclaimer again.</strong> "Not a diagnosis" appears at
+            the end of every answer.</p>
+          </li>
+        </ol>
+      </section>
+    </section>
+
+    <!-- ============ BOOK APPOINTMENT ============ -->
+    <section id="view-book" class="view" hidden>
+      <div class="intro intro-tight">
+        <h1>Book a non-urgent appointment</h1>
+        <p class="tagline">
+          Pick a department, doctor, day and time. This is a
+          <strong>fictional demo</strong> — nothing is sent anywhere.
+        </p>
+      </div>
+      <section class="card">
+        <div id="book-flow"></div>
+      </section>
+    </section>
+
+    <!-- ============ MY APPOINTMENTS ============ -->
+    <section id="view-list" class="view" hidden>
+      <div class="intro intro-tight">
+        <h1>My appointments</h1>
+        <p class="tagline">
+          Saved on this device only. Cancel any time.
+        </p>
+      </div>
+      <section class="card">
+        <div id="appt-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="bottom-disclaimer">
+    <p>
+      ⚠️ <strong>This is not a diagnosis and this is not a real clinic.</strong>
+      This educational demo cannot replace a doctor. If in doubt, reach out to a
+      healthcare provider or emergency services.
+    </p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
